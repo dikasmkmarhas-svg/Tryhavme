@@ -1,0 +1,73 @@
+
+<style>
+#finish {
+  display: none;
+  color: #ff2020;
+  animation: appear .7s ease-out;
+  background: radial-gradient(circle, #350000, #050000);
+}
+
+#finish h1 {
+  font-size: 38px;
+  animation: glitchText .2s infinite;
+  text-shadow: 3px 3px red, -3px -3px cyan;
+}
+
+#finish h2 {
+  font-size: 23px;
+  animation: shakeText .4s infinite;
+}
+
+#finish h3 {
+  color: #00ff88;
+  font-size: 25px;
+  animation: blink .5s infinite;
+}
+
+.ding {
+  font-size: 55px;
+  animation: bounce 1s infinite;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(.2); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes glitchText {
+  0% { transform: translate(2px, 0); }
+  50% { transform: translate(-2px, 2px); }
+  100% { transform: translate(0, -2px); }
+}
+
+@keyframes shakeText {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-12px); }
+}
+
+</style>
+
+<div class="container" id="finish">
+  <div class="ding">🔔</div>
+
+  <h1>HAHAHAAAA!!!</h1>
+
+  <h2>IKAN HIU MAKAN TOMAT 🦈🍅</h2>
+
+  <h2>SELAMAT ANDA KENA HACK!</h2>
+
+  <h3>BY: ANDIKA</h3>
+
+  <p style="color:white;font-size:18px">
+    DING DONG!!! 😂
+  </p>
+
+  <button onclick="location.reload()">
+    ULANGI PRANK
+  </button>
+</div>
