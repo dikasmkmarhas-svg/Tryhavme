@@ -1,73 +1,257 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prank Andika</title>
+
 <style>
-#finish {
-  display: none;
-  color: #ff2020;
-  animation: appear .7s ease-out;
-  background: radial-gradient(circle, #350000, #050000);
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:#080000;
+  color:white;
+  font-family:monospace;
+  overflow:hidden;
+  text-align:center;
 }
 
-#finish h1 {
-  font-size: 38px;
-  animation: glitchText .2s infinite;
-  text-shadow: 3px 3px red, -3px -3px cyan;
+.screen {
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  background:radial-gradient(#380000,#050000);
 }
 
-#finish h2 {
-  font-size: 23px;
-  animation: shakeText .4s infinite;
+.warning {
+  color:red;
+  font-size:30px;
+  font-weight:bold;
+  animation:blink .3s infinite;
+  text-shadow:0 0 15px red;
 }
 
-#finish h3 {
-  color: #00ff88;
-  font-size: 25px;
-  animation: blink .5s infinite;
+.timer {
+  font-size:85px;
+  color:red;
+  font-weight:bold;
+  text-shadow:0 0 20px red;
 }
 
-.ding {
-  font-size: 55px;
-  animation: bounce 1s infinite;
+.progress {
+  width:90%;
+  max-width:350px;
+  height:15px;
+  border:1px solid red;
+  margin:15px;
 }
 
-@keyframes appear {
-  from { opacity: 0; transform: scale(.2); }
-  to { opacity: 1; transform: scale(1); }
+.bar {
+  width:0%;
+  height:100%;
+  background:red;
+  transition:width 1s linear;
 }
 
-@keyframes glitchText {
-  0% { transform: translate(2px, 0); }
-  50% { transform: translate(-2px, 2px); }
-  100% { transform: translate(0, -2px); }
+.logs {
+  color:#ff7777;
+  font-size:13px;
+  line-height:2;
+  margin:15px;
 }
 
-@keyframes shakeText {
-  0%,100% { transform: translateX(0); }
-  25% { transform: translateX(-4px); }
-  75% { transform: translateX(4px); }
+.glitch {
+  animation:shake .12s infinite;
+}
+
+#ending {
+  display:none;
+  background:radial-gradient(#500000,#000);
+}
+
+#ending h1 {
+  color:red;
+  font-size:38px;
+  animation:shake .2s infinite;
+  text-shadow:3px 3px white,-3px -3px red;
+}
+
+#ending h2 {
+  color:#fff;
+  animation:blink .5s infinite;
+}
+
+#ending h3 {
+  color:#00ff88;
+  font-size:28px;
+}
+
+.shark {
+  font-size:65px;
+  animation:bounce .7s infinite;
+}
+
+button {
+  padding:13px 25px;
+  background:#b90000;
+  color:white;
+  border:1px solid red;
+  border-radius:8px;
+  font-weight:bold;
+}
+
+.exit {
+  position:fixed;
+  bottom:12px;
+  right:12px;
+  font-size:11px;
+  padding:9px;
+  background:#333;
+  border:1px solid white;
+}
+
+@keyframes blink {
+  50% {opacity:.25}
+}
+
+@keyframes shake {
+  0%,100% {transform:translate(0)}
+  25% {transform:translate(3px,-2px)}
+  75% {transform:translate(-3px,2px)}
 }
 
 @keyframes bounce {
-  50% { transform: translateY(-12px); }
+  50% {transform:translateY(-12px)}
 }
-
 </style>
+</head>
 
-<div class="container" id="finish">
-  <div class="ding">🔔</div>
+<body>
+
+<div class="screen" id="main">
+
+  <div class="warning">⚠ VIRUS TERDETEKSI ⚠</div>
+
+  <p>SYSTEM WARNING</p>
+
+  <div class="timer" id="timer">30</div>
+
+  <div class="progress">
+    <div class="bar" id="bar"></div>
+  </div>
+
+  <div class="logs" id="logs">
+    Memeriksa sistem...<br>
+    Memindai keamanan...<br>
+    PERINGATAN AKTIF!
+  </div>
+
+  <p style="color:#aaa;font-size:11px">
+    INI EFEK VISUAL PRANK. PERANGKAT TETAP AMAN.
+  </p>
+
+</div>
+
+<div class="screen" id="ending">
+
+  <div class="shark">🦈🍅</div>
 
   <h1>HAHAHAAAA!!!</h1>
 
-  <h2>IKAN HIU MAKAN TOMAT 🦈🍅</h2>
+  <h2>IKAN HIU MAKAN TOMAT</h2>
 
   <h2>SELAMAT ANDA KENA HACK!</h2>
 
   <h3>BY: ANDIKA</h3>
 
-  <p style="color:white;font-size:18px">
-    DING DONG!!! 😂
-  </p>
+  <h1>🔔 DING DONG!!!</h1>
+
+  <p>😂😂😂</p>
 
   <button onclick="location.reload()">
     ULANGI PRANK
   </button>
+
 </div>
+
+<button class="exit" onclick="location.reload()">
+  KELUAR
+</button>
+
+<script>
+let time = 30;
+
+const messages = [
+  "Memeriksa keamanan perangkat...",
+  "Menganalisis sistem...",
+  "Menjalankan efek glitch...",
+  "Pemeriksaan sedang berlangsung...",
+  "Menyiapkan kejutan...",
+  "Status: PERINGATAN!"
+];
+
+const timer = document.getElementById("timer");
+const bar = document.getElementById("bar");
+const logs = document.getElementById("logs");
+
+document.body.classList.add("glitch");
+
+// Efek suara ding dong menggunakan Web Audio
+function dingDong() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function bell(freq, start) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.type = "sine";
+      osc.frequency.value = freq;
+
+      gain.gain.setValueAtTime(.3, ctx.currentTime + start);
+      gain.gain.exponentialRampToValueAtTime(
+        .001, ctx.currentTime + start + .8
+      );
+
+      osc.start(ctx.currentTime + start);
+      osc.stop(ctx.currentTime + start + .8);
+    }
+
+    bell(880, 0);
+    bell(660, .9);
+  } catch(e) {}
+}
+
+const interval = setInterval(() => {
+  time--;
+
+  timer.textContent = time;
+  bar.style.width = ((30-time)/30*100) + "%";
+
+  logs.innerHTML =
+    messages[Math.floor(Math.random()*messages.length)] +
+    "<br>STATUS: PERINGATAN AKTIF";
+
+  if(time <= 0) {
+    clearInterval(interval);
+
+    document.body.classList.remove("glitch");
+    document.getElementById("main").style.display = "none";
+    document.getElementById("ending").style.display = "flex";
+
+    dingDong();
+  }
+
+}, 1000);
+</script>
+
+</body>
+</html>
