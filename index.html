@@ -4,140 +4,140 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prank Andika</title>
+<meta name="theme-color" content="#080000">
+<title>Andika System</title>
 
 <style>
-* {box-sizing:border-box}
+* {
+  box-sizing: border-box;
+}
 
 body {
-  margin:0;
-  background:#080000;
-  color:white;
-  font-family:monospace;
-  overflow:hidden;
-  text-align:center;
+  margin: 0;
+  background: #050000;
+  color: white;
+  font-family: monospace;
+  overflow: hidden;
 }
 
 .screen {
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  padding:20px;
-  background:radial-gradient(#380000,#050000);
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  background: radial-gradient(#420000, #050000);
 }
 
 .warning {
-  color:red;
-  font-size:30px;
-  font-weight:bold;
-  animation:blink .3s infinite;
-  text-shadow:0 0 15px red;
+  color: red;
+  font-size: clamp(24px, 7vw, 38px);
+  font-weight: bold;
+  animation: blink .35s infinite;
+  text-shadow: 0 0 15px red;
 }
 
 .timer {
-  font-size:85px;
-  color:red;
-  font-weight:bold;
-  text-shadow:0 0 20px red;
+  color: red;
+  font-size: clamp(65px, 20vw, 100px);
+  font-weight: bold;
+  text-shadow: 0 0 25px red;
 }
 
 .progress {
-  width:90%;
-  max-width:350px;
-  height:15px;
-  border:1px solid red;
-  margin:15px;
+  width: 90%;
+  max-width: 350px;
+  height: 13px;
+  border: 1px solid red;
+  margin: 20px;
 }
 
 .bar {
-  width:0%;
-  height:100%;
-  background:red;
-  transition:width 1s linear;
+  width: 0%;
+  height: 100%;
+  background: red;
+  transition: width 1s linear;
 }
 
 .logs {
-  color:#ff7777;
-  font-size:13px;
-  line-height:2;
-  margin:15px;
-}
-
-.glitch {
-  animation:shake .12s infinite;
+  color: #ff7777;
+  font-size: 13px;
+  line-height: 2;
+  margin: 15px;
 }
 
 #ending {
-  display:none;
-  background:radial-gradient(#500000,#000);
+  display: none;
+  background: radial-gradient(#600000, #050000);
 }
 
 #ending h1 {
-  color:red;
-  font-size:38px;
-  animation:shake .2s infinite;
-  text-shadow:3px 3px white,-3px -3px red;
+  color: red;
+  font-size: clamp(30px, 9vw, 45px);
+  animation: shake .2s infinite;
+  text-shadow: 3px 3px white, -3px -3px red;
 }
 
 #ending h2 {
-  color:#fff;
-  animation:blink .5s infinite;
+  font-size: clamp(20px, 6vw, 27px);
+  animation: blink .5s infinite;
 }
 
 #ending h3 {
-  color:#00ff88;
-  font-size:28px;
+  color: #00ff88;
+  font-size: 28px;
 }
 
 .shark {
-  font-size:65px;
-  animation:bounce .7s infinite;
+  font-size: 65px;
+  animation: bounce .7s infinite;
 }
 
-button {
-  padding:13px 25px;
-  background:#b90000;
-  color:white;
-  border:1px solid red;
-  border-radius:8px;
-  font-weight:bold;
-}
-
-.exit {
-  position:fixed;
-  bottom:12px;
-  right:12px;
-  font-size:11px;
-  padding:9px;
-  background:#333;
-  border:1px solid white;
+.start {
+  padding: 15px 30px;
+  color: white;
+  background: #b90000;
+  border: 1px solid red;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 17px;
 }
 
 @keyframes blink {
-  50% {opacity:.25}
+  50% { opacity: .3; }
 }
 
 @keyframes shake {
-  0%,100% {transform:translate(0)}
-  25% {transform:translate(3px,-2px)}
-  75% {transform:translate(-3px,2px)}
+  0%,100% { transform: translate(0); }
+  25% { transform: translate(3px,-2px); }
+  75% { transform: translate(-3px,2px); }
 }
 
 @keyframes bounce {
-  50% {transform:translateY(-12px)}
+  50% { transform: translateY(-12px); }
 }
 </style>
 </head>
 
 <body>
 
-<div class="screen" id="main">
+<div class="screen" id="welcome">
+  <div class="warning">⚠ SYSTEM WARNING ⚠</div>
+  <p>ANDA MEMILIKI PESAN KHUSUS</p>
+  <button class="start" onclick="startPrank()">
+    BUKA SEKARANG
+  </button>
+</div>
+
+<div class="screen" id="main" style="display:none">
 
   <div class="warning">⚠ VIRUS TERDETEKSI ⚠</div>
 
-  <p>SYSTEM WARNING</p>
+  <p>ANDROID SYSTEM ALERT</p>
 
   <div class="timer" id="timer">30</div>
 
@@ -147,14 +147,13 @@ button {
 
   <div class="logs" id="logs">
     Memeriksa sistem...<br>
-    Memindai keamanan...<br>
+    Menganalisis keamanan...<br>
     PERINGATAN AKTIF!
   </div>
 
   <p style="color:#aaa;font-size:11px">
-    INI EFEK VISUAL PRANK. PERANGKAT TETAP AMAN.
+    EFEK VISUAL PRANK
   </p>
-
 </div>
 
 <div class="screen" id="ending">
@@ -165,7 +164,7 @@ button {
 
   <h2>IKAN HIU MAKAN TOMAT</h2>
 
-  <h2>SELAMAT ANDA KENA HACK!</h2>
+  <h2>SELAMAT ANDA KENA PRANK!</h2>
 
   <h3>BY: ANDIKA</h3>
 
@@ -173,18 +172,11 @@ button {
 
   <p>😂😂😂</p>
 
-  <button onclick="location.reload()">
-    ULANGI PRANK
-  </button>
-
 </div>
-
-<button class="exit" onclick="location.reload()">
-  KELUAR
-</button>
 
 <script>
 let time = 30;
+let interval;
 
 const messages = [
   "Memeriksa keamanan perangkat...",
@@ -195,62 +187,70 @@ const messages = [
   "Status: PERINGATAN!"
 ];
 
-const timer = document.getElementById("timer");
-const bar = document.getElementById("bar");
-const logs = document.getElementById("logs");
+async function startPrank() {
 
-document.body.classList.add("glitch");
-
-// Efek suara ding dong menggunakan Web Audio
-function dingDong() {
+  // Meminta fullscreen setelah sentuhan pengguna
   try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-
-    function bell(freq, start) {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.type = "sine";
-      osc.frequency.value = freq;
-
-      gain.gain.setValueAtTime(.3, ctx.currentTime + start);
-      gain.gain.exponentialRampToValueAtTime(
-        .001, ctx.currentTime + start + .8
-      );
-
-      osc.start(ctx.currentTime + start);
-      osc.stop(ctx.currentTime + start + .8);
+    if (document.documentElement.requestFullscreen) {
+      await document.documentElement.requestFullscreen();
     }
-
-    bell(880, 0);
-    bell(660, .9);
-  } catch(e) {}
-}
-
-const interval = setInterval(() => {
-  time--;
-
-  timer.textContent = time;
-  bar.style.width = ((30-time)/30*100) + "%";
-
-  logs.innerHTML =
-    messages[Math.floor(Math.random()*messages.length)] +
-    "<br>STATUS: PERINGATAN AKTIF";
-
-  if(time <= 0) {
-    clearInterval(interval);
-
-    document.body.classList.remove("glitch");
-    document.getElementById("main").style.display = "none";
-    document.getElementById("ending").style.display = "flex";
-
-    dingDong();
+  } catch(e) {
+    console.log("Fullscreen tidak tersedia");
   }
 
-}, 1000);
+  // Audio dibuat setelah interaksi pengguna
+  const audio = new (window.AudioContext ||
+    window.webkitAudioContext)();
+
+  document.getElementById("welcome").style.display = "none";
+  document.getElementById("main").style.display = "flex";
+
+  interval = setInterval(() => {
+
+    time--;
+
+    document.getElementById("timer").textContent = time;
+
+    document.getElementById("bar").style.width =
+      ((30-time)/30*100) + "%";
+
+    document.getElementById("logs").innerHTML =
+      messages[Math.floor(Math.random()*messages.length)] +
+      "<br>STATUS: PERINGATAN AKTIF";
+
+    if(time <= 0) {
+      clearInterval(interval);
+      finishPrank(audio);
+    }
+
+  }, 1000);
+}
+
+function finishPrank(audio) {
+
+  document.getElementById("main").style.display = "none";
+  document.getElementById("ending").style.display = "flex";
+
+  function bell(freq, delay) {
+    const osc = audio.createOscillator();
+    const gain = audio.createGain();
+
+    osc.connect(gain);
+    gain.connect(audio.destination);
+
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(.3, audio.currentTime + delay);
+    gain.gain.exponentialRampToValueAtTime(
+      .001, audio.currentTime + delay + .8
+    );
+
+    osc.start(audio.currentTime + delay);
+    osc.stop(audio.currentTime + delay + .8);
+  }
+
+  bell(880, 0);
+  bell(660, .9);
+}
 </script>
 
 </body>
